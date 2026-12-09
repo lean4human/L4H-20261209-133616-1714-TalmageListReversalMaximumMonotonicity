@@ -24,6 +24,30 @@
           "value": "此猜想考察在其余输入项的数值与位置固定时，将最大项增加一会怎样影响拆分和合并操作下反序列表的可达性。"
         }
       },
+      "review": {
+        "boundary_cases": "The maximum can appear at either end. A singleton admits the zero-move reversal. Entries equal to the cap are allowed, and the list after the maximum increase remains valid.",
+        "correspondence": {
+          "conclusion": "After replacing the marked n by n + 1 at the same position, the conjecture asserts that the new list cannot reach its reverse under cap n + 1.",
+          "correspondence": "All admissible lists decompose at their unique maximum. The move constructors express exactly the two allowed edits, and their reflexive-transitive closure is the finite sequence in the manuscript.",
+          "definitions": "Valid imposes distinct positive entries under one cap. Move encodes a local split or adjacent sum with the rest of the list intact. Reversible checks validity and finite reachability of the reverse.",
+          "hypotheses": "A valid list contains its marked positive maximum n and cannot reach its reverse with cap n. The prefix and suffix are arbitrary finite lists subject to overall validity.",
+          "reviewer": "site-review-XxIUZLxPBDqeljcU03xgB2DXBppZEGOcn32Zl0E1Lzg",
+          "scope": "The audited statement is the third discussion bullet, with the cap determined separately by each starting list. The fourth bullet introduces the separate externally fixed-cap variant.",
+          "source_statement": "Alan Talmage, A Density Bound for Muñiz’s List Reversal, arXiv:2611.25115v1, §4 third discussion bullet on printed p. 11, with the puzzle rules in §1 on pp. 1–2."
+        },
+        "dependencies": "The frozen target uses Mathlib.Data.List.Nodup and Mathlib.Logic.Relation. The separately submitted disproof cites the pinned TrureTuring declaration.",
+        "domains": "Finite ordered lists of distinct positive integers with a nonempty starting list. The representation uses List Nat and a distinguished occurrence of the maximum.",
+        "evidence": {
+          "audit_sha256": "7a7abe71ca2b32d708b36d342bdcda7062deafb2143aeacebda14e3166510f05",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b09143e646f8da1e29e8eff1946804a47037ecd448cbf88ab28dd069be39172"
+        },
+        "nonvacuity": "Lemma 2.1 supplies actual irreversible inputs. Appendix A’s [1, 2, 8, 3] gives the marked-maximum input used in the fixed formal counterexample.",
+        "preparer": "site-publication-eda90d3f219f397649320cc311addbf1c92fb400",
+        "reviewer": "site-review-XxIUZLxPBDqeljcU03xgB2DXBppZEGOcn32Zl0E1Lzg",
+        "source_sha256": "5bf4d5dae64a934826fcf69b9cfb1d3c36390acb093a9b805086c796d2dbcdcf",
+        "target_digest": "e8ee59608bf8e592dc6664364d056156f8ae8a70588524863a6d8e1079123ebf"
+      },
       "source": {
         "authors": [
           "Alan Talmage"
@@ -34,7 +58,7 @@
         "revision": "eda90d3f219f397649320cc311addbf1c92fb400",
         "sha256": "5bf4d5dae64a934826fcf69b9cfb1d3c36390acb093a9b805086c796d2dbcdcf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e8ee59608bf8e592dc6664364d056156f8ae8a70588524863a6d8e1079123ebf"
     }
   }
