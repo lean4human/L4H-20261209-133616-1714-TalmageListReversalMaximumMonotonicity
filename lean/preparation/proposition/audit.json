@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cap cannot be zero on an eligible input. Either context can be empty, and both can be empty for a singleton.",
+      "clause": "initial-list-and-maximum",
+      "conclusion": "Every eligible source list has such a decomposition at its unique maximum, and every Lean input satisfying the premises yields one of those lists.",
+      "definitions": "Concatenating pre, [n], and suffix records the position of n. Nodup makes that occurrence unique, and membership together with the cap bound makes n the maximum.",
+      "dependencies": "The input encoding uses finite List Nat, List.Nodup, membership, and the inequalities in Valid.",
+      "hypotheses": "The marked maximum is positive and the whole input satisfies Valid n, so all entries are positive and bounded by n.",
+      "nonvacuity": "The pair n = 8, pre = [1, 2], suffix = [3] gives an eligible input from the length-four table in Appendix A.",
+      "quantifiers": "The universal quantifiers range over every natural n and every pair of finite ordered contexts surrounding the marked occurrence.",
+      "scope_and_credit": "Section 1 supplies the rules of Muñiz’s puzzle. Talmage’s §4 conjecture ranges over every list of that form without a length or density restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values equal to the cap are allowed. The empty list satisfies Valid in isolation, while the marked input is nonempty and every move preserves its positive sum.",
+      "clause": "valid-states-under-one-cap",
+      "conclusion": "Every state on a reversal path satisfies the same cap and the positivity and distinctness conditions.",
+      "definitions": "Nodup expresses pairwise distinct entries, and 0 < x together with x ≤ cap expresses the allowed positive values up to the cap.",
+      "dependencies": "Validity uses the list and natural-number primitives. Move and Reversible carry the same cap through each path.",
+      "hypotheses": "The input is valid at the specified cap, and each Move constructor checks its two endpoint lists at that same cap.",
+      "nonvacuity": "At cap 8, the list [1, 2, 8, 3] satisfies Valid, including equality at its maximal entry.",
+      "quantifiers": "For a given cap and list, the inequalities apply to every member of the list, with distinctness imposed on the entire list.",
+      "scope_and_credit": "Talmage states the list conditions in §1, printed pp. 1–2, when describing Muñiz’s puzzle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty contexts allow a split at either end. Endpoint validity excludes zero summands and duplicates, including a = b.",
+      "clause": "split-one-entry",
+      "conclusion": "A legal split gives a directed edge from the list with a single entry a + b to the list with the adjacent pair a, b.",
+      "definitions": "The constructor replaces the singleton [a + b] by the ordered pair [a, b] between identical contexts.",
+      "dependencies": "The constructor uses the endpoint Valid checks, natural-number addition and ordered list concatenation.",
+      "hypotheses": "The source must be valid at cap and so must the whole list after the replacement, including both new entries.",
+      "nonvacuity": "The §1 example begins with a legal split of 3 into the ordered pair 2, 1 in (3, 5, 7).",
+      "quantifiers": "A split may select any entry and any ordered pair of summands, as represented by arbitrary contexts and natural numbers a and b.",
+      "scope_and_credit": "The split rule is part of the puzzle described by Talmage in §1. Both possible orders of distinct summands are covered when legal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A list of length less than two has no adjacent pair to combine. A sum exactly equal to the cap is allowed if the result is distinct.",
+      "clause": "combine-adjacent-entries",
+      "conclusion": "Each legal combine yields a directed edge from the ordered pair configuration to the configuration containing the sum.",
+      "definitions": "The constructor replaces the consecutive block [a, b] by [a + b] with the same untouched contexts.",
+      "dependencies": "The endpoint Valid conditions and the concatenation with [a, b] enforce cap, distinctness and adjacency.",
+      "hypotheses": "The input and the result must be valid at the shared cap, which checks that the sum fits and does not duplicate a retained entry.",
+      "nonvacuity": "The §1 example combines the adjacent entries 1 and 5 into 6 under cap 7 in the state (2, 1, 5, 4, 3).",
+      "quantifiers": "Every adjacent pair is eligible for consideration through its prefix and suffix, including pairs at the two ends.",
+      "scope_and_credit": "The adjacent combine is Talmage’s second move rule in §1. The unchanged context in both constructors preserves the order of all retained entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint has the same values as the input. A singleton can reach its reverse immediately, and nonidentical endpoints require a nonempty path.",
+      "clause": "reach-the-reverse",
+      "conclusion": "The reached state has the values in precisely reverse order, and the cap persists through the whole path even if an intermediate maximum changes.",
+      "definitions": "Reversible checks the input, then uses reflexive-transitive closure of Move cap to reach List.reverse of that very input.",
+      "dependencies": "Mathlib’s Relation.ReflTransGen expresses finite reachability and List.reverse supplies the target list.",
+      "hypotheses": "Every edge is a legal split or combine under cap. The target instantiates cap with the maximum of the respective starting list.",
+      "nonvacuity": "Talmage exhibits a finite sequence of legal moves in §1 taking (3, 5, 7) to (7, 5, 3) at cap 7.",
+      "quantifiers": "Reversible asserts existence of a finite path for the given input, with no restriction on its length or on the sequence of allowed moves.",
+      "scope_and_credit": "This is the reversibility defined by Talmage in §1. The surrounding conjecture fixes each cap at the respective starting maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each valid singleton is reversible in this case. A distinct list of length at least two has unequal first and last entries.",
+      "clause": "zero-move-path",
+      "conclusion": "A valid self-reverse input counts as reversible with zero moves, preserving the ordinary interpretation of a finite sequence.",
+      "definitions": "Reflexivity of Relation.ReflTransGen is the path of zero edges, and its tail constructor extends paths by legal moves.",
+      "dependencies": "The zero-move case uses the refl constructor of Relation.ReflTransGen and the endpoint List.reverse.",
+      "hypotheses": "The reflexive case still requires the initial Valid cap xs conjunct and the equality of the prescribed endpoints.",
+      "nonvacuity": "The singleton [1] at cap 1 satisfies the initial checks and is its own reverse.",
+      "quantifiers": "For each valid input, the path length may be zero exactly when the input equals its reverse.",
+      "scope_and_credit": "The frozen manuscript makes the zero-move convention explicit for the finite reachability in Talmage’s §1 definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The other entries are at most n and distinct, so the replacement is valid at cap n + 1 and has a unique maximum there. The antecedent is false for singletons.",
+      "clause": "raise-the-maximum-and-preserve-irreversibility",
+      "conclusion": "The conjectured implication asserts irreversibility at cap n + 1 for the raised list. The associated proof obligation for a disproof is the negation of the full universal implication.",
+      "definitions": "Irreversible is the negation of Reversible. The raised list is formed by substituting n + 1 for the marked n between the identical prefix and suffix.",
+      "dependencies": "The two instances of Reversible share the same move definitions and use their respective exact caps. The target imports only Mathlib list validity and reachability modules.",
+      "hypotheses": "The antecedent requires a positive n, initial validity at cap n, and irreversibility of the original list at cap n.",
+      "nonvacuity": "Lemma 2.1 lists eligible irreversible inputs, including (2, 6). Appendix A also records the (1, 2, 8, 3) input used in the fixed TrureTuring result.",
+      "quantifiers": "The conjecture universally quantifies over n and the two finite contexts, covering every eligible input and every possible position of its maximum.",
+      "scope_and_credit": "Talmage states this conjecture in §4, third bullet. Corollary 1.2 and Lemma 2.1 imply its negation, and TrureTuring gives the pinned formal disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b09143e646f8da1e29e8eff1946804a47037ecd448cbf88ab28dd069be39172",
+  "repository": "lean4human/L4H-20261209-133616-1714-TalmageListReversalMaximumMonotonicity",
+  "reviewer_operation": "site-review-XxIUZLxPBDqeljcU03xgB2DXBppZEGOcn32Zl0E1Lzg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the complete §4 third-bullet claim and its §1 rules, including the domain, validity of path states, the split and combine moves, finite reversal, the zero-move case, and the full implication after increasing the unique maximum. Every nonempty finite ordered list of distinct positive integers decomposes at its unique maximum. Raising that entry preserves validity and the order of every other entry. The two caps are the original and raised maxima respectively. The manuscript and Lean both assert preservation of irreversibility in the same direction. The exact frozen README and Target substrings anchor the correspondence. The paper supplies the conjecture and written implications for its resolution. The fixed TrureTuring result supplies the formal disproof. Iteration at fixed length two would preserve irreversibility starting from an input in Lemma 2.1 and contradict Corollary 1.2.",
+  "source_digest": "5bf4d5dae64a934826fcf69b9cfb1d3c36390acb093a9b805086c796d2dbcdcf",
+  "target_id": "proposition"
+}

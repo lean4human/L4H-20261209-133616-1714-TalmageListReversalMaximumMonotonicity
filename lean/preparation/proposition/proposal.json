@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(L\\) be any nonempty finite ordered list of distinct positive integers, and let \\(n\\) be its maximum.",
+      "id": "initial-list-and-maximum",
+      "lean_fragment": "  ∀ (n : Nat) (pre suffix : List Nat), 0 < n →\n    TalmageListReversal.Valid n (pre ++ [n] ++ suffix) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every list along a sequence, including its endpoints, has distinct positive entries at most the cap fixed for that sequence.",
+      "id": "valid-states-under-one-cap",
+      "lean_fragment": "def TalmageListReversal.Valid (cap : Nat) (xs : List Nat) : Prop :=\n  xs.Nodup ∧ ∀ x ∈ xs, 0 < x ∧ x ≤ cap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A split replaces one entry by two positive integers in a chosen order with the same sum.",
+      "id": "split-one-entry",
+      "lean_fragment": "  | split (pre suffix : List Nat) (a b : Nat)\n      (source : TalmageListReversal.Valid cap (pre ++ [a + b] ++ suffix))\n      (target : TalmageListReversal.Valid cap (pre ++ [a, b] ++ suffix)) :\n      TalmageListReversal.Move cap (pre ++ [a + b] ++ suffix) (pre ++ [a, b] ++ suffix)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A combine replaces two adjacent entries by their sum. Both operations preserve the order of all untouched entries.",
+      "id": "combine-adjacent-entries",
+      "lean_fragment": "  | combine (pre suffix : List Nat) (a b : Nat)\n      (source : TalmageListReversal.Valid cap (pre ++ [a, b] ++ suffix))\n      (target : TalmageListReversal.Valid cap (pre ++ [a + b] ++ suffix)) :\n      TalmageListReversal.Move cap (pre ++ [a, b] ++ suffix) (pre ++ [a + b] ++ suffix)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A list is reversible if a finite sequence of legal splits and combines transforms it into its reverse, with every entry at most its starting maximum throughout.",
+      "id": "reach-the-reverse",
+      "lean_fragment": "def TalmageListReversal.Reversible (cap : Nat) (xs : List Nat) : Prop :=\n  TalmageListReversal.Valid cap xs ∧\n    Relation.ReflTransGen (TalmageListReversal.Move cap) xs xs.reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sequence may use zero moves.",
+      "id": "zero-move-path",
+      "lean_fragment": "Relation.ReflTransGen (TalmageListReversal.Move cap) xs xs.reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(L^+\\) be obtained by replacing the unique entry \\(n\\) in \\(L\\) by \\(n+1\\) at the same position. If \\(L\\) is irreversible with cap \\(n\\), must \\(L^+\\) be irreversible with cap \\(n+1\\)?",
+      "id": "raise-the-maximum-and-preserve-irreversibility",
+      "lean_fragment": "  ∀ (n : Nat) (pre suffix : List Nat), 0 < n →\n    TalmageListReversal.Valid n (pre ++ [n] ++ suffix) →\n    ¬ TalmageListReversal.Reversible n (pre ++ [n] ++ suffix) →\n    ¬ TalmageListReversal.Reversible (n + 1) (pre ++ [n + 1] ++ suffix)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-eda90d3f219f397649320cc311addbf1c92fb400",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the complete implication for any valid input. It formalizes the two allowed moves and finite reachability at the exact maximum of each starting list.",
+      "credit": "Muñiz introduced the original puzzle. Alan Talmage stated maximum-entry monotonicity in §4 of arXiv:2611.25115v1. His Corollary 1.2 and Lemma 2.1 together imply a negative answer. TrureTuring contributors supply the pinned formal counterexample.",
+      "motivation": "Changing an input maximum also changes the permitted intermediate entries in Muñiz’s list reversal. Talmage asks whether a unit increase at the same position preserves irreversibility.",
+      "statement": "Let \\(L\\) be any nonempty finite ordered list of distinct positive integers, and let \\(n\\) be its maximum. A list is reversible if a finite sequence of legal splits and combines transforms it into its reverse, with every entry at most its starting maximum throughout.\n\nLet \\(L^+\\) be obtained by replacing the unique entry \\(n\\) in \\(L\\) by \\(n+1\\) at the same position. If \\(L\\) is irreversible with cap \\(n\\), must \\(L^+\\) be irreversible with cap \\(n+1\\)?",
+      "title": "Maximum-entry monotonicity in Muñiz’s list reversal (Talmage, §4)"
+    },
+    "zh": {
+      "contribution": "目标形式化任意合法输入下的完整蕴含，采用原文的拆分、相邻合并和有限可达性，并分别以两次反转各自的初始最大项为固定上限。",
+      "credit": "Muñiz 提出原谜题。Alan Talmage 在 arXiv:2611.25115v1 第 4 节提出最大项单调性猜想。论文的推论 1.2 和引理 2.1 蕴含否证。TrureTuring 贡献者提供固定版本的形式化反例。",
+      "motivation": "在 Muñiz 的列表反转中，输入最大项决定每个中间状态的上限。Talmage 询问在原位把最大项增加一是否保持不可反转性。",
+      "statement": "设 \\(L\\) 是任意由互不相同的正整数构成的非空有限有序列表，最大项为 \\(n\\)。若能通过有限次合法的拆分与合并把列表变成它的反序，且全过程中的每一项均不超过该列表的初始最大项，则称该列表可反转。\n\n将 \\(L\\) 中唯一的最大项 \\(n\\) 在原位换成 \\(n+1\\)，得到 \\(L^+\\)。如果 \\(L\\) 在上限 \\(n\\) 下不可反转，那么 \\(L^+\\) 在上限 \\(n+1\\) 下是否必定不可反转？",
+      "title": "Muñiz 列表反转的最大项单调性猜想（Talmage，第 4 节）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-133616-1714-TalmageListReversalMaximumMonotonicity",
+  "review_scope": {
+    "boundary_cases": "The maximum can appear at either end. A singleton admits the zero-move reversal. Entries equal to the cap are allowed, and the list after the maximum increase remains valid.",
+    "correspondence": {
+      "conclusion": "After replacing the marked n by n + 1 at the same position, the conjecture asserts that the new list cannot reach its reverse under cap n + 1.",
+      "correspondence": "All admissible lists decompose at their unique maximum. The move constructors express exactly the two allowed edits, and their reflexive-transitive closure is the finite sequence in the manuscript.",
+      "definitions": "Valid imposes distinct positive entries under one cap. Move encodes a local split or adjacent sum with the rest of the list intact. Reversible checks validity and finite reachability of the reverse.",
+      "hypotheses": "A valid list contains its marked positive maximum n and cannot reach its reverse with cap n. The prefix and suffix are arbitrary finite lists subject to overall validity.",
+      "reviewer": "site-review-XxIUZLxPBDqeljcU03xgB2DXBppZEGOcn32Zl0E1Lzg",
+      "scope": "The audited statement is the third discussion bullet, with the cap determined separately by each starting list. The fourth bullet introduces the separate externally fixed-cap variant.",
+      "source_statement": "Alan Talmage, A Density Bound for Muñiz’s List Reversal, arXiv:2611.25115v1, §4 third discussion bullet on printed p. 11, with the puzzle rules in §1 on pp. 1–2."
+    },
+    "dependencies": "The frozen target uses Mathlib.Data.List.Nodup and Mathlib.Logic.Relation. The separately submitted disproof cites the pinned TrureTuring declaration.",
+    "domains": "Finite ordered lists of distinct positive integers with a nonempty starting list. The representation uses List Nat and a distinguished occurrence of the maximum.",
+    "nonvacuity": "Lemma 2.1 supplies actual irreversible inputs. Appendix A’s [1, 2, 8, 3] gives the marked-maximum input used in the fixed formal counterexample.",
+    "preparer": "site-publication-eda90d3f219f397649320cc311addbf1c92fb400",
+    "reviewer": "site-review-XxIUZLxPBDqeljcU03xgB2DXBppZEGOcn32Zl0E1Lzg",
+    "source_sha256": "5bf4d5dae64a934826fcf69b9cfb1d3c36390acb093a9b805086c796d2dbcdcf",
+    "target_digest": "e8ee59608bf8e592dc6664364d056156f8ae8a70588524863a6d8e1079123ebf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alan Talmage"
+    ],
+    "locator": "arXiv:2611.25115v1, §4, third discussion bullet (printed p. 11). The move rules are in §1 (printed pp. 1–2).",
+    "path": "README.md",
+    "prior_credit": "Talmage states the claim as a conjecture in §4. His Lemma 2.1 gives irreversible lists of length two and his Corollary 1.2 shows that there are finitely many irreversible lists of each length. Iterating the conjectured maximum increase on one of the length-two lists would produce infinitely many distinct irreversible lists of that length. The TrureTuring contributors give a certified single-step counterexample in TalmageListReversalRefutation.result. The input [1, 2, 8, 3] from Appendix A is irreversible at cap 8 and becomes reversible upon raising the maximum to 9.",
+    "revision": "eda90d3f219f397649320cc311addbf1c92fb400",
+    "sha256": "5bf4d5dae64a934826fcf69b9cfb1d3c36390acb093a9b805086c796d2dbcdcf"
+  },
+  "source_digest": "5bf4d5dae64a934826fcf69b9cfb1d3c36390acb093a9b805086c796d2dbcdcf",
+  "sources": {
+    "README.md": {
+      "sha256": "5bf4d5dae64a934826fcf69b9cfb1d3c36390acb093a9b805086c796d2dbcdcf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Nodup\nimport Mathlib.Logic.Relation\n\n/-- A valid list has distinct positive entries bounded by the fixed cap. -/\ndef TalmageListReversal.Valid (cap : Nat) (xs : List Nat) : Prop :=\n  xs.Nodup ∧ ∀ x ∈ xs, 0 < x ∧ x ≤ cap\n\n/-- A split or an adjacent combine, preserving the prefix and suffix. -/\ninductive TalmageListReversal.Move (cap : Nat) : List Nat → List Nat → Prop where\n  | split (pre suffix : List Nat) (a b : Nat)\n      (source : TalmageListReversal.Valid cap (pre ++ [a + b] ++ suffix))\n      (target : TalmageListReversal.Valid cap (pre ++ [a, b] ++ suffix)) :\n      TalmageListReversal.Move cap (pre ++ [a + b] ++ suffix) (pre ++ [a, b] ++ suffix)\n  | combine (pre suffix : List Nat) (a b : Nat)\n      (source : TalmageListReversal.Valid cap (pre ++ [a, b] ++ suffix))\n      (target : TalmageListReversal.Valid cap (pre ++ [a + b] ++ suffix)) :\n      TalmageListReversal.Move cap (pre ++ [a, b] ++ suffix) (pre ++ [a + b] ++ suffix)\n\n/-- Reaching the reverse by finitely many moves, each under the same cap. -/\ndef TalmageListReversal.Reversible (cap : Nat) (xs : List Nat) : Prop :=\n  TalmageListReversal.Valid cap xs ∧\n    Relation.ReflTransGen (TalmageListReversal.Move cap) xs xs.reverse\n\n/-- Talmage's maximum-entry monotonicity conjecture in §4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : Nat) (pre suffix : List Nat), 0 < n →\n    TalmageListReversal.Valid n (pre ++ [n] ++ suffix) →\n    ¬ TalmageListReversal.Reversible n (pre ++ [n] ++ suffix) →\n    ¬ TalmageListReversal.Reversible (n + 1) (pre ++ [n + 1] ++ suffix)\n",
+    "state": "preparing",
+    "target_digest": "e8ee59608bf8e592dc6664364d056156f8ae8a70588524863a6d8e1079123ebf"
+  },
+  "target_id": "proposition"
+}
