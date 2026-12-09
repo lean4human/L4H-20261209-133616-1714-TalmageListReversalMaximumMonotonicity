@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-133616-1714-TalmageListReversalMaximumMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let \\(L\\) be any nonempty finite ordered list of distinct positive integers, and let \\(n\\) be its maximum. A list is reversible if a finite sequence of legal splits and combines transforms it into its reverse, with every entry at most its starting maximum throughout.\n\nLet \\(L^+\\) be obtained by replacing the unique entry \\(n\\) in \\(L\\) by \\(n+1\\) at the same position. If \\(L\\) is irreversible with cap \\(n\\), must \\(L^+\\) be irreversible with cap \\(n+1\\)?",
+          "title": "Maximum-entry monotonicity in Muñiz’s list reversal (Talmage, §4)",
+          "value": "The question asks how a unit increase of the maximum affects reachability under the split and combine rules while every other input entry keeps its value and position."
+        },
+        "zh": {
+          "statement": "设 \\(L\\) 是任意由互不相同的正整数构成的非空有限有序列表，最大项为 \\(n\\)。若能通过有限次合法的拆分与合并把列表变成它的反序，且全过程中的每一项均不超过该列表的初始最大项，则称该列表可反转。\n\n将 \\(L\\) 中唯一的最大项 \\(n\\) 在原位换成 \\(n+1\\)，得到 \\(L^+\\)。如果 \\(L\\) 在上限 \\(n\\) 下不可反转，那么 \\(L^+\\) 在上限 \\(n+1\\) 下是否必定不可反转？",
+          "title": "Muñiz 列表反转的最大项单调性猜想（Talmage，第 4 节）",
+          "value": "此猜想考察在其余输入项的数值与位置固定时，将最大项增加一会怎样影响拆分和合并操作下反序列表的可达性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alan Talmage"
+        ],
+        "locator": "arXiv:2611.25115v1, §4, third discussion bullet (printed p. 11). The move rules are in §1 (printed pp. 1–2).",
+        "path": "README.md",
+        "prior_credit": "Talmage states the claim as a conjecture in §4. His Lemma 2.1 gives irreversible lists of length two and his Corollary 1.2 shows that there are finitely many irreversible lists of each length. Iterating the conjectured maximum increase on one of the length-two lists would produce infinitely many distinct irreversible lists of that length. The TrureTuring contributors give a certified single-step counterexample in TalmageListReversalRefutation.result. The input [1, 2, 8, 3] from Appendix A is irreversible at cap 8 and becomes reversible upon raising the maximum to 9.",
+        "revision": "eda90d3f219f397649320cc311addbf1c92fb400",
+        "sha256": "5bf4d5dae64a934826fcf69b9cfb1d3c36390acb093a9b805086c796d2dbcdcf"
+      },
+      "state": "preparing",
+      "target_digest": "e8ee59608bf8e592dc6664364d056156f8ae8a70588524863a6d8e1079123ebf"
+    }
+  }
 }
